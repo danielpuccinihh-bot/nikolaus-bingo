@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <title>Alster-Nikolaus-Bingo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <!-- Name wählen -->
+  <section id="login" class="screen" hidden>
+    <div class="login-box">
+      <div class="big-emoji">🎅🍷</div>
+      <h1>Alster-Nikolaus-Bingo</h1>
+      <p>Einmal um die Außenalster. Wer eine Reihe voll hat, ruft Bingo, und alle anderen trinken.</p>
+      <form id="login-form">
+        <label for="name">Wie heißt du?</label>
+        <input id="name" name="name" autocomplete="given-name" maxlength="20" placeholder="Dein Name" required>
+        <button type="submit">Karte holen</button>
+      </form>
+      <p class="hint">Deine Karte hängt an deinem Namen. Gleicher Name auf einem anderen Handy = gleiche Karte.</p>
+    </div>
+  </section>
+
+  <!-- Spiel -->
+  <section id="game" class="screen" hidden>
+    <header class="top">
+      <div>
+        <div class="title">🎅 Alster-Bingo</div>
+        <div class="me">für <b id="me-name"></b> · <a href="#" id="switch">nicht du?</a></div>
+      </div>
+      <div class="score" id="my-score" title="Bingo-Reihen">0</div>
+    </header>
+
+    <div id="view-card" class="view">
+      <div class="letters"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+      <div id="card" class="card"></div>
+      <p id="last" class="last">Tippe ein Feld an, wenn ihr es gesehen oder erlebt habt.</p>
+    </div>
+
+    <div id="view-board" class="view" hidden>
+      <h2>Rangliste</h2>
+      <div id="sync" class="sync"></div>
+      <ol id="board" class="board"></ol>
+      <h2>Ticker</h2>
+      <ul id="ticker" class="ticker"></ul>
+    </div>
+
+    <div id="view-rules" class="view" hidden>
+      <h2>Regeln</h2>
+      <ul class="rules">
+        <li>Jede Person hat ihre eigene, gemischte 5×5-Karte. Die Mitte ist geschenkt: 🍷 Glühwein in der Hand.</li>
+        <li>Seht oder erlebt ihr etwas von eurer Karte, tippt drauf. Ehrensache. Nochmal tippen nimmt es zurück.</li>
+        <li>Volle Reihe, Spalte oder Diagonale = <b>Bingo</b>. Alle <b>anderen</b> trinken einen Schluck.</li>
+        <li>Danach geht's weiter: Jede neue Linie ist ein neues Bingo, also wieder trinken.</li>
+        <li>„Ohne Schuss“ zählt genauso: Kinderpunsch ist auch ein Schluck.</li>
+        <li>Abrechnung bei Max &amp; Consorten: Wer die meisten Linien hat, ist Nikolaus des Jahres.</li>
+      </ul>
+      <p class="hint">Felder mit mehreren Leuten (Kuss, Umarmung …) dürfen alle Beteiligten abhaken.</p>
+    </div>
+
+    <nav class="tabs">
+      <button data-view="card" class="active">🎯<span>Karte</span></button>
+      <button data-view="board">🏆<span>Stand</span><i id="badge" hidden></i></button>
+      <button data-view="rules">📜<span>Regeln</span></button>
+    </nav>
+  </section>
+
+  <!-- Bingo-Meldung -->
+  <div id="alert" class="alert" hidden>
+    <div class="alert-box">
+      <div class="alert-emoji" id="alert-emoji">🔔</div>
+      <div class="alert-title" id="alert-title">BINGO!</div>
+      <div class="alert-text" id="alert-text"></div>
+      <button id="alert-ok">Prost! 🍷</button>
+    </div>
+  </div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
