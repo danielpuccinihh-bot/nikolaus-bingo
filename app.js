@@ -21,8 +21,8 @@
   const norm = s => String(s).trim().replace(/\s+/g, ' ');
   const key = s => norm(s).toLowerCase();
   const store = {
-    get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    get: (k, d) => { try { const v = localStorage.getItem(window.SEED + ':' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(window.SEED + ':' + k, JSON.stringify(v)); } catch {} },
   };
 
   // ---------- Karte aus Namen ableiten ----------
@@ -124,7 +124,7 @@
 
   // rows: [zeit, typ, person, wert]
   function digest(rows) {
-    rows.sort((a, b) => a[0] - b[0]);
+    rows = rows.filter(r => r[0] >= (window.RESET_AFTER || 0)).sort((a, b) => a[0] - b[0]);
     const players = {};
     const ticker = [];
     const bingos = [];
@@ -311,7 +311,7 @@
   $('switch').addEventListener('click', e => {
     e.preventDefault();
     if (!confirm('Namen wechseln? Die Karte hängt am Namen, du bekommst dann eine andere.')) return;
-    localStorage.removeItem('nb_user');
+    localStorage.removeItem(window.SEED + ':nb_user');
     location.href = location.pathname;
   });
   $('login-form').addEventListener('submit', e => {

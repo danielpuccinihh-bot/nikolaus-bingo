@@ -3,8 +3,12 @@
 // Leer lassen = jeder spielt nur lokal, ohne Rangliste.
 window.API_URL = 'https://script.google.com/macros/s/AKfycbwvEhxwUUwAq1fHx5dVomRNXBcxT8MEL0QLaJFronaYgC1PmQox9F-ajoz6WLSpslQ/exec';
 
-// Wird in den Kartenzufall eingerechnet. Ändern = alle bekommen neue Karten.
-window.SEED = 'alster-nikolaus-2026';
+// Wird in den Kartenzufall eingerechnet. Ändern = alle bekommen neue Karten
+// und jedes Handy fragt wieder nach dem Namen.
+window.SEED = 'alster-nikolaus-2026-v2';
+
+// Zeilen in der Tabelle, die älter sind, werden ignoriert (Neustart ohne Tabelle leeren).
+window.RESET_AFTER = Date.parse('2026-12-05T11:00:00Z');
 
 // Mitte der Karte, immer abgehakt.
 window.FREE = { id: 'free', e: '🍷', t: 'Glühwein in der Hand' };
@@ -16,7 +20,7 @@ window.FIELDS = [
   { id: 'ruderer',   e: '🚣', t: 'Ruderer oder Paddler im Eiswasser' },
   { id: 'dampfer',   e: '⛴️', t: 'Alsterdampfer fährt vorbei' },
   { id: 'segel',     e: '⛵', t: 'Segelboot, das noch nicht im Winterlager ist' },
-  { id: 'moewe',     e: '🐦', t: 'Möwe versucht, was zu klauen' },
+  { id: 'baum',      e: '🎄', t: 'Jemand schleppt einen Weihnachtsbaum' },
   { id: 'enten',     e: '🦆', t: 'Jemand füttert Enten (verboten!)' },
   { id: 'steg',      e: '✨', t: 'Steg oder Bootshaus mit Lichterkette' },
   { id: 'polizei',   e: '🚤', t: 'Polizei- oder Feuerwehrboot' },
@@ -25,11 +29,11 @@ window.FIELDS = [
   // Hamburg-Kulisse
   { id: 'turm',      e: '🗼', t: 'Fernsehturm im Gruppenfoto' },
   { id: 'villa',     e: '🏛️', t: '„Hier würde ich wohnen“ vor einer Villa' },
-  { id: 'preis',     e: '💶', t: '„Die kostet bestimmt 12 Millionen“' },
-  { id: 'cayenne',   e: '🚙', t: 'SUV, der nicht in die Parklücke passt' },
-  { id: 'skyline',   e: '🌆', t: 'Jemand sagt „Schönste Stadt der Welt“' },
+  { id: 'lastenrad', e: '🚲', t: 'Lastenrad mit Kind oder Hund drin' },
+  { id: 'fenster',   e: '🕯️', t: 'Villenfenster mit Schwibbogen oder Stern' },
+  { id: 'fotofrage', e: '🤳', t: 'Fremde bitten euch, ein Foto von ihnen zu machen' },
   { id: 'hummel',    e: '🐝', t: '„Hummel Hummel“ und ein Fremder antwortet' },
-  { id: 'moin',      e: '👋', t: '„Moin“ nach 16 Uhr' },
+  { id: 'chor',      e: '🎶', t: 'Alle singen zusammen ein Weihnachtslied' },
   { id: 'see',       e: '🌊', t: 'Jemand nennt die Alster „See“' },
   { id: 'tourist',   e: '🗺️', t: 'Tourist fragt euch nach dem Weg' },
   { id: 'bruecke',   e: '🌉', t: 'Gruppenpose auf einer Brücke' },
@@ -45,7 +49,7 @@ window.FIELDS = [
   { id: 'prost',     e: '🥂', t: 'Prost mit Fremden' },
   { id: 'foto',      e: '📸', t: 'Ein Fremder fotografiert die Gruppe' },
   { id: 'flirt',     e: '😏', t: 'Jemand flirtet mit einer fremden Person' },
-  { id: 'nummer',    e: '📱', t: 'Jemand bekommt eine Nummer' },
+  { id: 'leihen',    e: '🧣', t: 'Jemand leiht jemandem Schal oder Handschuhe' },
 
   // Die Gruppe
   { id: 'kleckern',  e: '💦', t: 'Glühwein auf der Jacke' },
