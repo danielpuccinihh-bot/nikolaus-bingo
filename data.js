@@ -1,7 +1,7 @@
 // Einstellungen für das Nikolaus-Bingo.
 // API_URL: die Web-App-URL aus Google Apps Script (siehe ANLEITUNG.md).
 // Leer lassen = jeder spielt nur lokal, ohne Rangliste.
-window.API_URL = '';
+window.API_URL = 'https://script.google.com/macros/s/AKfycbwvEhxwUUwAq1fHx5dVomRNXBcxT8MEL0QLaJFronaYgC1PmQox9F-ajoz6WLSpslQ/exec';
 
 // Wird in den Kartenzufall eingerechnet. Ändern = alle bekommen neue Karten.
 window.SEED = 'alster-nikolaus-2026';
